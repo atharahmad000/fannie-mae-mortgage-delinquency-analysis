@@ -1,0 +1,112 @@
+// Report-level DAX measures for the three-page dashboard.
+// Every measure returns BLANK unless exactly one fact row with status "Available" is in context,
+// so suppressed, unavailable and multi-row selections never show a misleading total.
+
+MEASURE dashboard_facts[Valid Cell] =
+    COUNTROWS(dashboard_facts) = 1 && SELECTEDVALUE(dashboard_facts[status]) = "Available"
+
+MEASURE dashboard_facts[Metric Numerator] =  // format: #,0
+    IF([Valid Cell], SELECTEDVALUE(dashboard_facts[numerator]))
+
+MEASURE dashboard_facts[Metric Denominator] =  // format: #,0
+    IF([Valid Cell], SELECTEDVALUE(dashboard_facts[denominator]))
+
+MEASURE dashboard_facts[Metric Rate] =  // format: 0.00%
+    IF([Valid Cell], DIVIDE([Metric Numerator], [Metric Denominator]))
+
+MEASURE dashboard_facts[Eligible Loans] =  // format: #,0
+    IF(COUNTROWS(dashboard_facts) = 1 && SELECTEDVALUE(dashboard_facts[status]) <> "Suppressed", SELECTEDVALUE(dashboard_facts[eligible_loans]))
+
+MEASURE dashboard_facts[Competing Exits] =  // format: #,0
+    IF([Valid Cell], SELECTEDVALUE(dashboard_facts[competing_exits]))
+
+MEASURE dashboard_facts[Baseline Excluded] =  // format: #,0
+    IF([Valid Cell], SELECTEDVALUE(dashboard_facts[baseline_excluded]))
+
+MEASURE dashboard_facts[Delinquent UPB USD] =  // format: $#,0.00
+    IF([Valid Cell] && SELECTEDVALUE(dashboard_dimensions[unit]) = "USD cents", DIVIDE([Metric Numerator], 100))
+
+MEASURE dashboard_facts[Eligible UPB USD] =  // format: $#,0.00
+    IF([Valid Cell] && SELECTEDVALUE(dashboard_dimensions[unit]) = "USD cents", DIVIDE([Metric Denominator], 100))
+
+MEASURE dashboard_facts[Display Status] =
+    IF(COUNTROWS(dashboard_facts) = 1, SELECTEDVALUE(dashboard_facts[status]) & ": " & SELECTEDVALUE(dashboard_facts[display_note]), "Select one metric, slice and period; totals are not additive")
+
+MEASURE dashboard_facts[Missingness Note] =
+    SELECTEDVALUE(dashboard_facts[missingness])
+
+MEASURE dashboard_facts[Exclusions Note] =
+    SELECTEDVALUE(dashboard_facts[other_exclusions])
+
+MEASURE dashboard_facts[Card Reporting Month] =  // format: \M\M\M yyyy
+    VAR IsMonthly = SELECTEDVALUE(dashboard_facts[slice_key]) IN { "MONTHLY_COUNT", "MONTHLY_UPB" }
+    VAR ExplicitMonth = ISFILTERED(dashboard_facts[report_month])
+    VAR SelectedMonth = SELECTEDVALUE(dashboard_facts[report_month])
+    VAR LatestEligible = MAXX(FILTER(dashboard_facts, dashboard_facts[status] = "Available" && NOT ISBLANK(dashboard_facts[numerator]) && dashboard_facts[denominator] > 0), dashboard_facts[report_month])
+    RETURN IF(IsMonthly, IF(ExplicitMonth, SelectedMonth, LatestEligible))
+
+MEASURE dashboard_facts[Card Rate] =  // format: 0.000%
+    VAR MonthToShow = [Card Reporting Month]
+    RETURN IF(NOT ISBLANK(MonthToShow), CALCULATE([Metric Rate], KEEPFILTERS(dashboard_facts[report_month] = MonthToShow)))
+
+MEASURE dashboard_facts[Card Numerator] =  // format: #,0
+    VAR MonthToShow = [Card Reporting Month]
+    RETURN IF(NOT ISBLANK(MonthToShow), CALCULATE([Metric Numerator], KEEPFILTERS(dashboard_facts[report_month] = MonthToShow)))
+
+MEASURE dashboard_facts[Card Denominator] =  // format: #,0
+    VAR MonthToShow = [Card Reporting Month]
+    RETURN IF(NOT ISBLANK(MonthToShow), CALCULATE([Metric Denominator], KEEPFILTERS(dashboard_facts[report_month] = MonthToShow)))
+
+MEASURE dashboard_facts[Card Eligible Loans] =  // format: #,0
+    VAR MonthToShow = [Card Reporting Month]
+    RETURN IF(NOT ISBLANK(MonthToShow), CALCULATE([Eligible Loans], KEEPFILTERS(dashboard_facts[report_month] = MonthToShow)))
+
+MEASURE dashboard_facts[Card Delinquent UPB USD] =  // format: $#,0.00
+    VAR MonthToShow = [Card Reporting Month]
+    RETURN IF(NOT ISBLANK(MonthToShow), CALCULATE([Delinquent UPB USD], KEEPFILTERS(dashboard_facts[report_month] = MonthToShow)))
+
+MEASURE dashboard_facts[Card Eligible UPB USD] =  // format: $#,0.00
+    VAR MonthToShow = [Card Reporting Month]
+    RETURN IF(NOT ISBLANK(MonthToShow), CALCULATE([Eligible UPB USD], KEEPFILTERS(dashboard_facts[report_month] = MonthToShow)))
+
+MEASURE dashboard_facts[Card Title] =
+    VAR Label = IF(SELECTEDVALUE(dashboard_facts[slice_key]) = "MONTHLY_UPB", "Balance 30+ DPD", "Loans 30+ DPD")
+    RETURN Label & " | " & IF(ISBLANK([Card Reporting Month]), "Select one month", FORMAT([Card Reporting Month], "MMM yyyy"))
+
+MEASURE dashboard_facts[Metric Unit] =
+    SELECTEDVALUE(dashboard_dimensions[unit])
+
+MEASURE dashboard_facts[Metric Definition] =
+    SELECTEDVALUE(dashboard_dimensions[definition])
+
+MEASURE dashboard_facts[Window End] =  // format: \M\M\M yyyy
+    SELECTEDVALUE(dashboard_facts[period_end])
+
+MEASURE dashboard_facts[P2 Loan Share] =  // format: 0.0%
+    VAR Cohort = CALCULATE([Metric Denominator], REMOVEFILTERS(dashboard_dimensions), dashboard_dimensions[slice_key] = "INC_6_Quarter")
+    RETURN IF([Valid Cell] && SELECTEDVALUE(dashboard_dimensions[family]) = "Segments" && SELECTEDVALUE(dashboard_dimensions[attribute]) = "fico", DIVIDE([Metric Denominator], Cohort))
+
+MEASURE dashboard_facts[P2 Event Share] =  // format: 0.0%
+    VAR Cohort = CALCULATE([Metric Numerator], REMOVEFILTERS(dashboard_dimensions), dashboard_dimensions[slice_key] = "INC_6_Quarter")
+    RETURN IF([Valid Cell] && SELECTEDVALUE(dashboard_dimensions[family]) = "Segments" && SELECTEDVALUE(dashboard_dimensions[attribute]) = "fico", DIVIDE([Metric Numerator], Cohort))
+
+MEASURE dashboard_facts[P2 Relative Risk] =  // format: 0.00"x"
+    IF([Valid Cell], DIVIDE([Metric Rate], DIVIDE(SELECTEDVALUE(dashboard_facts[reference_numerator]), SELECTEDVALUE(dashboard_facts[reference_denominator]))))
+
+MEASURE dashboard_facts[P2 Status] =
+    IF(COUNTROWS(dashboard_facts) = 1, SELECTEDVALUE(dashboard_facts[status]))
+
+MEASURE dashboard_facts[P2 Reference] =
+    IF(COUNTROWS(dashboard_facts) = 1, SELECTEDVALUE(dashboard_dimensions[reference_label]))
+
+MEASURE dashboard_facts[P2 Heat Cell] =
+    IF([Valid Cell], FORMAT([Metric Rate], "0.00%") & UNICHAR(10) & "Events / N: " & FORMAT([Metric Numerator], "#,0") & " / " & FORMAT([Metric Denominator], "#,0") & UNICHAR(10) & "Baseline excluded: " & FORMAT([Baseline Excluded], "#,0") & " | Exits: " & FORMAT([Competing Exits], "#,0"))
+
+MEASURE dashboard_facts[P2 Heat Color] =
+    IF([Valid Cell], SWITCH(TRUE(), [Metric Rate] >= 0.05, "#0A6670", [Metric Rate] >= 0.025, "#95D1D4", "#E5F2F3"))
+
+MEASURE dashboard_facts[P2 Heat Font] =
+    IF([Valid Cell], IF([Metric Rate] >= 0.05, "#FFFFFF", "#102A43"))
+
+MEASURE dashboard_facts[P3 Cohort Benchmark] =  // format: 0.00%
+    IF([Valid Cell], CALCULATE([Metric Rate], REMOVEFILTERS(dashboard_dimensions), dashboard_dimensions[slice_key] = "INC_6_Quarter"))

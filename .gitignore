@@ -1,0 +1,32 @@
+# Restricted inputs and derived outputs, at any depth. Never force-add these.
+data/
+raw/
+work/
+reports/
+private/
+exports/
+outputs/
+*.csv
+*.tsv
+*.parquet
+*.arrow
+*.feather
+*.duckdb*
+*.sqlite*
+*.db
+*.zip
+*.7z
+*.gz
+*.pbix
+*.pbit
+*.abf
+.pbi/
+*.log
+.env
+.env.*
+!config.example.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/

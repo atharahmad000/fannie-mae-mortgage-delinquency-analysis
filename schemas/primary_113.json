@@ -1,0 +1,1058 @@
+{
+  "schema_id": "fannie-primary-113-provisional-v1",
+  "status": "provisional; not historical-release certification",
+  "source_url": "https://capitalmarkets.fanniemae.com/resources/file/credit-risk/pdf/crt-file-layout-and-glossary.pdf",
+  "source_date": "2026-09-10",
+  "reconciliation": "Positions transcribed from the official file layout cited in source_url; verify against the layout for your download.",
+  "delimiter": "|",
+  "header": false,
+  "field_count": 113,
+  "fields": [
+    {
+      "position": 1,
+      "name": "pool_reference",
+      "applicability": "CRT",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(4)",
+      "source_page": 1
+    },
+    {
+      "position": 2,
+      "name": "loan_key",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(12)",
+      "source_page": 1,
+      "required_for_reader": true
+    },
+    {
+      "position": 3,
+      "name": "report_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 1,
+      "required_for_reader": true
+    },
+    {
+      "position": 4,
+      "name": "channel",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 1,
+      "allowed_codes": [
+        "R",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "position": 5,
+      "name": "seller",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(50)",
+      "source_page": 1
+    },
+    {
+      "position": 6,
+      "name": "servicer",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(50)",
+      "source_page": 1
+    },
+    {
+      "position": 7,
+      "name": "master_servicer",
+      "applicability": "CRT",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(10)",
+      "source_page": 1
+    },
+    {
+      "position": 8,
+      "name": "original_rate",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(2).999",
+      "source_page": 1
+    },
+    {
+      "position": 9,
+      "name": "current_rate",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(2).999",
+      "source_page": 1
+    },
+    {
+      "position": 10,
+      "name": "original_balance",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 1
+    },
+    {
+      "position": 11,
+      "name": "issuance_balance",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 1
+    },
+    {
+      "position": 12,
+      "name": "current_balance",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 1
+    },
+    {
+      "position": 13,
+      "name": "original_term",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 1
+    },
+    {
+      "position": 14,
+      "name": "origination_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 1
+    },
+    {
+      "position": 15,
+      "name": "first_payment_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 1
+    },
+    {
+      "position": 16,
+      "name": "loan_age",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 1
+    },
+    {
+      "position": 17,
+      "name": "legal_months_remaining",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 1
+    },
+    {
+      "position": 18,
+      "name": "scheduled_months_remaining",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 1
+    },
+    {
+      "position": 19,
+      "name": "maturity_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 2
+    },
+    {
+      "position": 20,
+      "name": "original_ltv",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 2
+    },
+    {
+      "position": 21,
+      "name": "original_cltv",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 2
+    },
+    {
+      "position": 22,
+      "name": "borrower_count",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(2)",
+      "source_page": 2
+    },
+    {
+      "position": 23,
+      "name": "dti",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(2)",
+      "source_page": 2
+    },
+    {
+      "position": 24,
+      "name": "borrower_original_score",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 2,
+      "not_populated_from": "2026-03"
+    },
+    {
+      "position": 25,
+      "name": "coborrower_original_score",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 3,
+      "not_populated_from": "2026-03"
+    },
+    {
+      "position": 26,
+      "name": "first_homebuyer",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 3,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 27,
+      "name": "purpose",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 3,
+      "allowed_codes": [
+        "C",
+        "R",
+        "P",
+        "U"
+      ]
+    },
+    {
+      "position": 28,
+      "name": "property_type",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(2)",
+      "source_page": 3,
+      "allowed_codes": [
+        "CO",
+        "CP",
+        "PU",
+        "MH",
+        "SF"
+      ]
+    },
+    {
+      "position": 29,
+      "name": "unit_count",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(1)",
+      "source_page": 3
+    },
+    {
+      "position": 30,
+      "name": "occupancy",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 3,
+      "allowed_codes": [
+        "P",
+        "S",
+        "I",
+        "U"
+      ],
+      "missing_codes": {
+        "U": "unknown"
+      }
+    },
+    {
+      "position": 31,
+      "name": "state",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(2)",
+      "source_page": 3
+    },
+    {
+      "position": 32,
+      "name": "msa_msda",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(5)",
+      "source_page": 3,
+      "missing_codes": {
+        "00000": "outside_designated_metro"
+      }
+    },
+    {
+      "position": 33,
+      "name": "zip_prefix",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(3)",
+      "source_page": 3
+    },
+    {
+      "position": 34,
+      "name": "insurance_percent",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3).99",
+      "source_page": 4
+    },
+    {
+      "position": 35,
+      "name": "amortization",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(3)",
+      "source_page": 4,
+      "allowed_codes": [
+        "FRM"
+      ]
+    },
+    {
+      "position": 36,
+      "name": "prepayment_penalty",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 4,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 37,
+      "name": "interest_only",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 4,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 38,
+      "name": "first_full_payment_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 4
+    },
+    {
+      "position": 39,
+      "name": "months_to_amortization",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 4
+    },
+    {
+      "position": 40,
+      "name": "delinquency",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(2)",
+      "source_page": 4,
+      "missing_codes": {
+        "XX": "unknown"
+      }
+    },
+    {
+      "position": 41,
+      "name": "payment_history",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(48)",
+      "source_page": 4
+    },
+    {
+      "position": 42,
+      "name": "modification",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 4,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 43,
+      "name": "insurance_cancelled",
+      "applicability": "CRT",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(2)",
+      "source_page": 4
+    },
+    {
+      "position": 44,
+      "name": "zero_balance_reason",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(3)",
+      "source_page": 4,
+      "allowed_codes": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "09",
+        "15",
+        "16",
+        "96"
+      ]
+    },
+    {
+      "position": 45,
+      "name": "zero_balance_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 4
+    },
+    {
+      "position": 46,
+      "name": "removal_balance",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 4
+    },
+    {
+      "position": 47,
+      "name": "repurchase_month",
+      "applicability": "CRT",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 4
+    },
+    {
+      "position": 48,
+      "name": "scheduled_principal",
+      "applicability": "CAS-only",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 4
+    },
+    {
+      "position": 49,
+      "name": "total_principal",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 50,
+      "name": "unscheduled_principal",
+      "applicability": "CAS-only",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 51,
+      "name": "last_paid_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 5
+    },
+    {
+      "position": 52,
+      "name": "foreclosure_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 5
+    },
+    {
+      "position": 53,
+      "name": "disposition_month",
+      "applicability": "SF",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 5
+    },
+    {
+      "position": 54,
+      "name": "foreclosure_costs",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 55,
+      "name": "preservation_costs",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 56,
+      "name": "recovery_costs",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 57,
+      "name": "holding_costs_credits",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 58,
+      "name": "holding_taxes",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 59,
+      "name": "sale_proceeds",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 60,
+      "name": "credit_enhancement_proceeds",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 61,
+      "name": "make_whole_proceeds",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 62,
+      "name": "other_foreclosure_proceeds",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 5
+    },
+    {
+      "position": 63,
+      "name": "modification_noninterest_balance",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 6
+    },
+    {
+      "position": 64,
+      "name": "forgiven_principal",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 6
+    },
+    {
+      "position": 65,
+      "name": "initial_listing_month",
+      "applicability": "CRT",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 6
+    },
+    {
+      "position": 66,
+      "name": "initial_listing_price",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 6
+    },
+    {
+      "position": 67,
+      "name": "current_listing_month",
+      "applicability": "CRT",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 6
+    },
+    {
+      "position": 68,
+      "name": "current_listing_price",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 6
+    },
+    {
+      "position": 69,
+      "name": "borrower_issuance_score",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 6
+    },
+    {
+      "position": 70,
+      "name": "coborrower_issuance_score",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 6
+    },
+    {
+      "position": 71,
+      "name": "borrower_current_score",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 6
+    },
+    {
+      "position": 72,
+      "name": "coborrower_current_score",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 6
+    },
+    {
+      "position": 73,
+      "name": "insurance_type",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 6,
+      "allowed_codes": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "position": 74,
+      "name": "servicing_change",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 6,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 75,
+      "name": "period_modification_loss",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 6
+    },
+    {
+      "position": 76,
+      "name": "cumulative_modification_loss",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 6
+    },
+    {
+      "position": 77,
+      "name": "period_credit_event_loss",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 7
+    },
+    {
+      "position": 78,
+      "name": "cumulative_credit_event_loss",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 7
+    },
+    {
+      "position": 79,
+      "name": "eligibility_program",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 7,
+      "allowed_codes": [
+        "F",
+        "H",
+        "R",
+        "O",
+        "7",
+        "9"
+      ],
+      "missing_codes": {
+        "7": "not_applicable",
+        "9": "not_available"
+      }
+    },
+    {
+      "position": 80,
+      "name": "foreclosure_writeoff",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 7
+    },
+    {
+      "position": 81,
+      "name": "relocation",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 7,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 82,
+      "name": "zero_balance_change_month",
+      "applicability": "CRT",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 7
+    },
+    {
+      "position": 83,
+      "name": "holdback",
+      "applicability": "CRT",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 7
+    },
+    {
+      "position": 84,
+      "name": "holdback_month",
+      "applicability": "CRT",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 7
+    },
+    {
+      "position": 85,
+      "name": "delinquent_interest",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 8
+    },
+    {
+      "position": 86,
+      "name": "valuation_method",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 8,
+      "allowed_codes": [
+        "A",
+        "C",
+        "P",
+        "R",
+        "W",
+        "O"
+      ]
+    },
+    {
+      "position": 87,
+      "name": "high_balance",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 8,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 88,
+      "name": "arm_fixed_period_le5years",
+      "applicability": "CIRT-only",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 8
+    },
+    {
+      "position": 89,
+      "name": "arm_product",
+      "applicability": "CIRT-only",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(100)",
+      "source_page": 8
+    },
+    {
+      "position": 90,
+      "name": "arm_fixed_months",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9(4)",
+      "source_page": 8
+    },
+    {
+      "position": 91,
+      "name": "arm_adjustment_frequency",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9(4)",
+      "source_page": 8
+    },
+    {
+      "position": 92,
+      "name": "arm_next_rate_month",
+      "applicability": "CIRT-only",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 8
+    },
+    {
+      "position": 93,
+      "name": "arm_next_payment_month",
+      "applicability": "CIRT-only",
+      "type": "DATE",
+      "format": "MMYYYY",
+      "source_page": 8
+    },
+    {
+      "position": 94,
+      "name": "arm_index",
+      "applicability": "CIRT-only",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(100)",
+      "source_page": 8
+    },
+    {
+      "position": 95,
+      "name": "arm_caps",
+      "applicability": "CIRT-only",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(10)",
+      "source_page": 8
+    },
+    {
+      "position": 96,
+      "name": "arm_initial_cap",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9(2).9999",
+      "source_page": 9
+    },
+    {
+      "position": 97,
+      "name": "arm_periodic_cap",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9(2).9999",
+      "source_page": 9
+    },
+    {
+      "position": 98,
+      "name": "arm_lifetime_cap",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9(2).9999",
+      "source_page": 9
+    },
+    {
+      "position": 99,
+      "name": "arm_margin",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9.(2).9999",
+      "source_page": 9
+    },
+    {
+      "position": 100,
+      "name": "arm_balloon",
+      "applicability": "CIRT-only",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 9
+    },
+    {
+      "position": 101,
+      "name": "arm_plan",
+      "applicability": "CIRT-only",
+      "type": "NUMERIC",
+      "format": "9(4)",
+      "source_page": 9
+    },
+    {
+      "position": 102,
+      "name": "assistance_plan",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 9,
+      "allowed_codes": [
+        "F",
+        "R",
+        "T",
+        "O",
+        "N",
+        "7",
+        "9"
+      ],
+      "missing_codes": {
+        "7": "not_applicable",
+        "9": "not_available"
+      }
+    },
+    {
+      "position": 103,
+      "name": "hltv_refinance",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 9,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 104,
+      "name": "deal_name",
+      "applicability": "CRT",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(200)",
+      "source_page": 9
+    },
+    {
+      "position": 105,
+      "name": "make_whole_flag",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 9,
+      "allowed_codes": [
+        "Y",
+        "N"
+      ]
+    },
+    {
+      "position": 106,
+      "name": "resolution",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 10,
+      "allowed_codes": [
+        "P",
+        "C",
+        "D",
+        "7",
+        "9"
+      ],
+      "missing_codes": {
+        "7": "not_applicable",
+        "9": "not_available"
+      }
+    },
+    {
+      "position": 107,
+      "name": "resolution_count",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 10
+    },
+    {
+      "position": 108,
+      "name": "deferred_balance",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 10
+    },
+    {
+      "position": 109,
+      "name": "deferral_modification",
+      "applicability": "SF",
+      "type": "ALPHA-NUMERIC",
+      "format": "X(1)",
+      "source_page": 10,
+      "allowed_codes": [
+        "7"
+      ],
+      "missing_codes": {
+        "7": "not_applicable"
+      }
+    },
+    {
+      "position": 110,
+      "name": "interest_bearing_balance",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(10).99",
+      "source_page": 10
+    },
+    {
+      "position": 111,
+      "name": "origination_classic_fico",
+      "applicability": "SF",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 11,
+      "populated_from": "2025-12"
+    },
+    {
+      "position": 112,
+      "name": "issuance_classic_fico",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 11
+    },
+    {
+      "position": 113,
+      "name": "current_classic_fico",
+      "applicability": "CRT",
+      "type": "NUMERIC",
+      "format": "9(3)",
+      "source_page": 11
+    }
+  ]
+}
